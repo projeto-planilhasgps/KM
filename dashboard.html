@@ -1,0 +1,204 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard - APPSEXTERNO</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 10px;
+      color: #333;
+    }
+    .container {
+      max-width: 1800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 8px;
+      padding: 15px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .header {
+      background: #4CAF50;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      font-weight: bold;
+      font-size: 18px;
+      border-radius: 5px;
+      margin-bottom: 15px;
+    }
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .interval-selector {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    select, button {
+      padding: 5px 10px;
+      font-size: 14px;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      border-radius: 5px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .status {
+      font-size: 12px;
+      color: #666;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 8px 6px;
+      text-align: center;
+      border: 1px solid #ddd;
+    }
+    th {
+      background: #4CAF50;
+      color: white;
+      font-weight: bold;
+    }
+    .blank-col {
+      min-width: 30px;
+      background: #f5f5f5;
+      border: none !important;
+    }
+    .blank-row td {
+      height: 10px;
+      background: #ffffff;
+      border: none !important;
+      padding: 0 !important;
+    }
+    .red { background: #ffcccc; color: #d32f2f; font-weight: bold; }
+    .green { background: #c8e6c9; color: #2e7d32; font-weight: bold; }
+    .yellow { background: #fff9c4; color: #f57f17; font-weight: bold; }
+    .ok { background: #c8e6c9; color: #2e7d32; font-weight: bold; }
+    .zero { background: #ffcccc; color: #d32f2f; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">5H AS 6H</div>
+
+    <div class="controls">
+      <div class="interval-selector">
+        <span>Intervalo:</span>
+        <select id="intervalSelect">
+          <option value="00:00 – 00:59">00:00 – 00:59</option>
+          <option value="01:00 – 01:59">01:00 – 01:59</option>
+          <option value="02:00 – 02:59">02:00 – 02:59</option>
+          <option value="03:00 – 03:59">03:00 – 03:59</option>
+          <option value="04:00 – 04:59">04:00 – 04:59</option>
+          <option value="05:00 – 05:59" selected>05:00 – 05:59</option>
+          <option value="06:00 – 08:59">06:00 – 08:59</option>
+          <option value="09:00 – 11:59">09:00 – 11:59</option>
+          <option value="12:00 – 14:59">12:00 – 14:59</option>
+          <option value="15:00 – 17:59">15:00 – 17:59</option>
+          <option value="18:00 – 20:59">18:00 – 20:59</option>
+          <option value="21:00 – 21:59">21:00 – 21:59</option>
+          <option value="22:00 – 22:59">22:00 – 22:59</option>
+          <option value="23:00 – 23:59">23:00 – 23:59</option>
+        </select>
+        <button id="applyButton">APLICAR</button>
+      </div>
+      <div class="status" id="status">Atualizado às 00:00:00</div>
+    </div>
+
+    <!-- TABELA ÚNICA COM SEQUÊNCIA EXATA -->
+    <table id="dataTable">
+      <thead>
+        <tr>
+          <th>LINHAS IDA</th>
+          <th>META IDA</th>
+          <th>REALIZADA IDA</th>
+          <th>% DA META I.</th>
+          <th class="blank-col"></th>
+          <th>LINHAS VOLTA</th>
+          <th>META VOLTA</th>
+          <th>REALIZADA VOLTA</th>
+          <th>% DA META V.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- GRUPO 1 -->
+        <tr><td>770</td><td>4</td><td>0</td><td class="red">0,0%</td><td class="blank-col"></td><td>770</td><td>2</td><td>0</td><td class="red">0,0%</td></tr>
+        <tr><td>771</td><td>6</td><td>0</td><td class="red">0,0%</td><td class="blank-col"></td><td>771</td><td>3</td><td>0</td><td class="red">0,0%</td></tr>
+        <tr><td>796</td><td>2</td><td>0</td><td class="red">0,0%</td><td class="blank-col"></td><td>796</td><td>1</td><td>0</td><td class="red">0,0%</td></tr>
+        <tr><td>798</td><td>2</td><td>0</td><td class="red">0,0%</td><td class="blank-col"></td><td>798</td><td>1</td><td>0</td><td class="red">0,0%</td></tr>
+        
+        <!-- LINHA EM BRANCO -->
+        <tr class="blank-row"><td colspan="9"></td></tr>
+        
+        <!-- GRUPO 2 -->
+        <tr><td>807</td><td>3</td><td>0</td><td class="red">0,0%</td><td class="blank-col"></td><td>807</td><td>1</td><td>0</td><td class="red">0,0%</td></tr>
+        <tr><td>809</td><td>2</td><td>0</td><td class="red">0,0%</td><td class="blank-col"></td><td>809</td><td>1</td><td>0</td><td class="red">0,0%</td></tr>
+        <tr><td>870</td><td>2</td><td>0</td><td class="red">0,0%</td><td class="blank-col"></td><td>870</td><td>1</td><td>0</td><td class="red">0,0%</td></tr>
+        <tr><td>885</td><td>1</td><td>0</td><td class="red">0,0%</td><td class="blank-col"></td><td>885</td><td>0</td><td>0</td><td class="ok">OK</td></tr>
+        <tr><td>892</td><td>2</td><td>0</td><td class="red">0,0%</td><td class="blank-col"></td><td>892</td><td>0</td><td>0</td><td class="ok">OK</td></tr>
+        
+        <!-- LINHA EM BRANCO -->
+        <tr class="blank-row"><td colspan="9"></td></tr>
+        
+        <!-- GRUPO 3 -->
+        <tr><td>808</td><td>0</td><td>0</td><td class="ok">OK</td><td class="blank-col"></td><td>808</td><td>0</td><td>0</td><td class="ok">OK</td></tr>
+        <tr><td>825</td><td>2</td><td>0</td><td class="red">0,0%</td><td class="blank-col"></td><td>825</td><td>0</td><td>0</td><td class="ok">OK</td></tr>
+        <tr><td>826</td><td>1</td><td>0</td><td class="red">0,0%</td><td class="blank-col"></td><td>826</td><td>0</td><td>0</td><td class="ok">OK</td></tr>
+        <tr><td>833</td><td>1</td><td>0</td><td class="red">0,0%</td><td class="blank-col"></td><td>833</td><td>0</td><td>0</td><td class="ok">OK</td></tr>
+        <tr><td>840</td><td>2</td><td>0</td><td class="red">0,0%</td><td class="blank-col"></td><td>840</td><td>0</td><td>0</td><td class="ok">OK</td></tr>
+        <tr><td>849</td><td>1</td><td>0</td><td class="red">0,0%</td><td class="blank-col"></td><td>849</td><td>0</td><td>0</td><td class="ok">OK</td></tr>
+        <tr><td>868</td><td>2</td><td>0</td><td class="red">0,0%</td><td class="blank-col"></td><td>868</td><td>0</td><td>0</td><td class="ok">OK</td></tr>
+        <tr><td>LECD109</td><td>3</td><td>0</td><td class="red">0,0%</td><td class="blank-col"></td><td>LECD109</td><td>0</td><td>0</td><td class="ok">OK</td></tr>
+        
+        <!-- LINHA EM BRANCO -->
+        <tr class="blank-row"><td colspan="9"></td></tr>
+        
+        <!-- GRUPO 4 -->
+        <tr><td>SN825</td><td>0</td><td>0</td><td class="ok">OK</td><td class="blank-col"></td><td>SN825</td><td>0</td><td>0</td><td class="ok">OK</td></tr>
+        <tr><td>SN840</td><td>0</td><td>0</td><td class="ok">OK</td><td class="blank-col"></td><td>SN840</td><td>0</td><td>0</td><td class="ok">OK</td></tr>
+        <tr><td>SN885</td><td>0</td><td>0</td><td class="ok">OK</td><td class="blank-col"></td><td>SN885</td><td>0</td><td>0</td><td class="ok">OK</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycby.../exec";
+
+    async function carregarDados() {
+      try {
+        document.getElementById('status').textContent = '🔄 Atualizando...';
+        // Aqui você integrará os dados reais do Web App
+        document.getElementById('status').textContent = `✅ Atualizado às ${new Date().toLocaleTimeString('pt-BR')}`;
+      } catch (e) {
+        document.getElementById('status').textContent = `❌ Erro: ${e.message || 'Falha ao carregar'}`;
+      }
+    }
+
+    carregarDados();
+    setInterval(carregarDados, 30000);
+
+    document.getElementById('applyButton').addEventListener('click', () => {
+      const interval = document.getElementById('intervalSelect').value;
+      alert(`Aplicando intervalo: ${interval}`);
+    });
+  </script>
+</body>
+</html>
